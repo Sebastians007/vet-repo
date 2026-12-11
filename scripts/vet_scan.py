@@ -717,6 +717,8 @@ def scan_file(p: Path) -> None:
         disguised = True
         add("HIGH", "disguised-file", r, None, f"Named '{ext}' but the content is not a real {ext} file. Fake fonts/images hiding code were used in 2026 attacks.")
 
+    if not disguised and (ext in MAGIC or ext in ARCHIVE_EXT or ext in EXEC_EXT):
+        return  # a genuine image, font, archive or program: reading it as text only produces noise
     is_scannable_type = disguised or ext in CODE_EXT or ext in CONFIG_EXT or ext in DOC_EXT or ext == "" or name.startswith(".")
     if size > MAX_FILE_BYTES:
         if is_scannable_type:
