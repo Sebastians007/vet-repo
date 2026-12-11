@@ -1,0 +1,2 @@
+# Owned by vet-repo. Passed with --config so a repo's own osv-scanner.toml can't hide findings.
+# Intentionally empty: nothing is ignored.

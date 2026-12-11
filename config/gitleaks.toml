@@ -1,0 +1,5 @@
+# Owned by vet-repo. Passed with --config so a repo's own .gitleaks.toml can't allow-list secrets away.
+title = "vet-repo"
+
+[extend]
+useDefault = true
